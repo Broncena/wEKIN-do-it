@@ -22,7 +22,8 @@ atom : INT
     | TRUE
     | FALSE
     | ID 
-    | listLiteral;
+    | listLiteral
+    | LPAREN expression RPAREN;
 
 listLiteral : LEFTBRACKET (expression (COMMA expression)*) ? RIGHTBRACKET ;
 
@@ -47,6 +48,8 @@ STRING
     | '\'' ~['\\\r\n]* '\''; // python does not have seperate char literal; all are strings
 LEFTBRACKET : '[';
 RIGHTBRACKET : ']';
+LPAREN: '(';
+RPAREN: ')';
 COMMA : ',';
 WS : [ \t]+ -> skip;
 NEWLINE : '\r'? '\n';
