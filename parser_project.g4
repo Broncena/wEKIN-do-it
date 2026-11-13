@@ -1,5 +1,31 @@
 grammar parser_project;
 
+program
+    : NEWLINE* (assignment NEWLINE+)* assignment? NEWLINE* EOF;
+
+assignment : ID assignmentOperator expression;
+
+assignmentOperator : ASSIGN
+    | ADDASGN
+    | SUBASGN
+    | MULTASGN
+    | DIVASGN;
+
+expression : additive ;
+additive : multiplicative ((ADD | SUBTRACT) multiplicative)* ;
+multiplicative : unary ((MULTIPLY | DIVIDE | MODULUS) unary)* ;
+unary : (ADD | SUBTRACT) unary | atom;
+
+atom : INT
+    | FLOAT
+    | STRING
+    | TRUE
+    | FALSE
+    | ID 
+    | listLiteral;
+
+listLiteral : LEFTBRACKET (expression (COMMA expression)*) ? RIGHTBRACKET ;
+
 TRUE : 'True'; //placing these over ID for precedence so they aren't mistakenly tokenized as IDs
 FALSE : 'False';
 ID : [a-zA-Z_][a-zA-Z0-9_]*;
@@ -24,19 +50,3 @@ RIGHTBRACKET : ']';
 COMMA : ',';
 WS : [ \t]+ -> skip;
 NEWLINE : '\r'? '\n';
-
-
-expression : additive ;
-additive : multiplicative ((ADD | SUBTRACT) multiplicative)* ;
-multiplicative : atom ((MULTIPLY | DIVIDE | MODULUS) atom)* ;
-
-atom : INT
-    | FLOAT
-    | STRING
-    | TRUE
-    | FALSE
-    | ID 
-    | listLiteral;
-
-listLiteral : LEFTBRACKET (expression (COMMA expression)*) ? RIGHTBRACKET ;
-
