@@ -29,7 +29,22 @@ listLiteral : LEFTBRACKET (expression (COMMA expression)*) ? RIGHTBRACKET ;
 
 TRUE : 'True'; //placing these over ID for precedence so they aren't mistakenly tokenized as IDs
 FALSE : 'False';
+IF : 'if';
+ELIF : 'elif';
+ELSE : 'else';
+WHILE : 'while';
+FOR : 'for';
+IN : 'in';
+AND : 'and';
+OR : 'or';
+NOT : 'not';
 ID : [a-zA-Z_][a-zA-Z0-9_]*;
+LE : '<=';
+GE : '>=';
+EQ : '==';
+NE : '!=';
+LT : '<';
+GT : '>';
 ASSIGN : '=';
 INT : (([1-9][0-9]*) | ('0'+)); // python integers are only able to begin with 0 when they are all 0s
 FLOAT : [0-9]+'.'[0-9]*
@@ -51,5 +66,6 @@ RIGHTBRACKET : ']';
 LPAREN: '(';
 RPAREN: ')';
 COMMA : ',';
+COLON : ':';
 WS : [ \t]+ -> skip;
 NEWLINE : '\r'? '\n';
