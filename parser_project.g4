@@ -74,6 +74,8 @@ tokens { INDENT, DEDENT }
                 else:
                     indent += 1
 
+
+
         previous = self._indent_levels[-1]
 
         if indent > previous:
@@ -90,7 +92,6 @@ tokens { INDENT, DEDENT }
                 self._indent_queue.append(
                     self._indent_token(self.DEDENT, token, "")
                 )
-
             if indent != self._indent_levels[-1]:
                 raise IndentationError(
                     f"Invalid indentation at line {token.line}"
@@ -102,8 +103,20 @@ tokens { INDENT, DEDENT }
         return token
 }
 
-program
-    : NEWLINE* (assignment NEWLINE+)* assignment? NEWLINE* EOF;
+program : (NEWLINE | statment)* EOF
+
+statement : simpleStatement
+    | compoundStatment;
+
+simpleStatement: assignment (NEWLINE | EOF);
+
+compoundStatment
+    : ifStatement; // person who is doing the while statement and for satment, add here
+
+ifStatement
+    : IF expression COLON block (ELIF expression COLON block)* (ELSE COLON block)? ;
+
+block: NEWLINE+ INDENT (statement | NEWLINE)+ DEDENT;
 
 //Added this reusable indented block for rest of work
 indentedBlock
