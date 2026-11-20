@@ -114,7 +114,28 @@ compoundStatment
     : ifStatement; // person who is doing the while statement and for satment, add here
 
 ifStatement
-    : IF expression COLON block (ELIF expression COLON block)* (ELSE COLON block)? ;
+    : IF conditional COLON block (ELIF conditional COLON block)* (ELSE COLON block)? ;
+
+conditional
+    : simpleConditional | complexConditional;
+
+simpleConditional
+    : expression condition expression | TRUE | FALSE;
+
+complexConditional
+    : simpleConditional (compounder simpleConditional)+;
+
+compounder: AND
+    | OR
+    | NOT;
+
+condition: LE
+    | GE
+    | EQ
+    | NE
+    | LT
+    | GT
+    | IN;
 
 block: NEWLINE+ INDENT (statement | NEWLINE)+ DEDENT;
 
