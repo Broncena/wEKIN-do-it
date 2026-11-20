@@ -103,7 +103,7 @@ tokens { INDENT, DEDENT }
         return token
 }
 
-program : (NEWLINE | statment)* EOF
+program : (NEWLINE | statement)* EOF;
 
 statement : simpleStatement
     | compoundStatment;
