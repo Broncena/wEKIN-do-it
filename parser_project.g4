@@ -103,12 +103,12 @@ tokens { INDENT, DEDENT }
         return token
 }
 
-program : (NEWLINE | statement)* EOF;
+program : (NEWLINE | statement)* assignment? EOF;
 
 statement : simpleStatement
     | compoundStatment;
 
-simpleStatement: assignment (NEWLINE | EOF);
+simpleStatement: assignment NEWLINE;
 
 compoundStatment
     : ifStatement; // person who is doing the while statement and for satment, add here
