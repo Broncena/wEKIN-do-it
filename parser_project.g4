@@ -178,6 +178,8 @@ atom : INT
 
 listLiteral : LEFTBRACKET (expression (COMMA expression)*) ? RIGHTBRACKET ;
 
+COMMENT_SINGLE_LINE : '#' .*? NEWLINE ;
+COMMENT_MULTI_LINE : ['][']['] .*? ['][']['] ;
 TRUE : 'True'; //placing these over ID for precedence so they aren't mistakenly tokenized as IDs
 FALSE : 'False';
 IF : 'if';
