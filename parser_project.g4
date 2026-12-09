@@ -109,7 +109,14 @@ program : (NEWLINE | statement)* assignment? EOF;
 statement : simpleStatement
     | compoundStatment;
 
-simpleStatement: assignment NEWLINE;
+simpleStatement
+    : (assignment | breakStatement | continueStatement) NEWLINE;
+
+breakStatement
+    : BREAK;
+
+continueStatement
+    : CONTINUE;
 
 compoundStatment
     : ifStatement
@@ -120,7 +127,7 @@ whileStatement
     : WHILE conditional COLON block;
 
 forStatement
-    : FOR ID IN expression COLON block;
+    : FOR ID IN (rangeExpression | expression) COLON block;
 
 ifStatement
     : IF conditional COLON block (ELIF conditional COLON block)* (ELSE COLON block)? ;
@@ -136,6 +143,11 @@ andExpression
 notExpression
     : NOT notExpression
     | comparison;
+
+rangeExpression
+    : RANGE LPAREN expression
+      (COMMA expression (COMMA expression)?)?
+      RPAREN;
 
 comparison
     : additive (condition additive)*;
@@ -178,7 +190,7 @@ atom : INT
 
 listLiteral : LEFTBRACKET (expression (COMMA expression)*) ? RIGHTBRACKET ;
 
-COMMENT_SINGLE_LINE : '#' .*? NEWLINE -> skip ;
+COMMENT_SINGLE_LINE : '#' ~[\r\n]* -> skip ;
 COMMENT_MULTI_LINE : ['][']['] .*? ['][']['] -> skip ;
 TRUE : 'True'; //placing these over ID for precedence so they aren't mistakenly tokenized as IDs
 FALSE : 'False';
@@ -222,3 +234,6 @@ COMMA : ',';
 COLON : ':';
 WS : [ \t]+ -> skip;
 NEWLINE : '\r'? '\n';
+RANGE : 'range';
+BREAK : 'break';
+CONTINUE : 'continue';
