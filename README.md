@@ -1,5 +1,18 @@
 # wEKIN-do-it
 
+# Team Members
+
+- Kyler Zook
+- Bronson Juette
+- Chase Nave
+- Keehin McCann
+- Ben Siddens
+
+
+## DEMO
+
+
+
 ## Project Overview
 
 This project implements a lightweight Python parser using **ANTLR 4**.
@@ -31,6 +44,10 @@ Sample Python program provided by the instructor for testing arithmetic and assi
 **`project_deliverable_2.py`**
 
 Sample Python program provided by the instructor for testing conditional expressions and if/elif/else blocks.
+
+**`project_deliverable_3.py`**
+
+Sample Python pogram provided by the instructor for testing while and for loops, nested structures, and support for comments.
 
 **`run_parser.py`**
 
@@ -139,6 +156,42 @@ else:
 
 Indentation is represented by `INDENT` and `DEDENT` tokens to identify block boundaries.
 
+### Loops and Nested Structures
+
+The parser supports:
+- while loops and for loops over
+    - lists
+    - variables
+    - range() 
+- supports one, two, or three arguments
+- Conditional blocks and loops can be nested
+- Grammar also recognizes break and continue statements.
+
+```python
+for i in range(0, 10, 2):
+    if i > 4:
+        value = i
+    else:
+        value = 0
+
+while value > 0:
+    value -= 1
+```
+
+
+### Comments
+
+Parser ignores # comments on seperate lines, after statements, and after block headers.Comments can also appear at the end of a file without a trailing newline. It additionally skips triple-single-quoted blocks used as comments in the supplied sample.
+
+
+# Full-line comment
+```python
+value = i  # Inline comment
+
+while value > 0:  # Block-header comment
+    value -= 1
+```
+
 ## 3. Dependencies
 
 This project uses **ANTLR 4.13.2**, with Python as the parser execution target. Java is used to run the ANTLR generator.
@@ -210,6 +263,7 @@ Run either instructor-provided sample from the project directory:
 ```bash
 python3 run_parser.py project_deliverable_1.py
 python3 run_parser.py project_deliverable_2.py
+python3 run_parser.py project_deliverable_3.py
 ```
 
 The runner uses `program` as the grammar's starting rule and prints the resulting parse tree in textual form.
@@ -237,6 +291,19 @@ Examples of positive test cases include:
 | `x = [1, 2, 3]` | List literal |
 | `x = []` | Empty list |
 | `x = ['a', 'b', 'c']` | String list |
+| `while x > 0:` with an indented body | While loop |
+| `for x in [1, 2, 3]:` with an indented body | For loop over a list |
+| `for i in range(5):` with an indented body | Range with one argument |
+| `for i in range(0, 5):` with an indented body | Range with two arguments |
+| `for i in range(0, 10, 2):` with an indented body | Range with three arguments |
+| An `if` block inside a loop | Nested structures |
+| `break` inside a loop | Break statement |
+| `continue` inside a loop | Continue statement |
+| `# comment` | Full-line comment |
+| `x = 5 # comment` | Inline comment |
+| `if True: # comment` with an indented body | Comment after a block header |
+| A final `# comment` without a trailing newline | Comment at end of file |
+| `'''comment text'''` | Triple-single-quoted block |
 
 Examples of invalid syntax that should be rejected include:
 
@@ -246,5 +313,10 @@ Examples of invalid syntax that should be rejected include:
 | `x =` | Missing expression |
 | `x = [1, 2` | Missing closing bracket |
 | `x = 5 +` | Incomplete arithmetic expression |
+| A loop header without `:` | Missing colon |
+| An unindented statement after `if`, `while`, or `for` | Missing required indentation |
+| A dedent that does not match an enclosing indentation level | Inconsistent indentation |
+
+All three supplied deliverable files parsed successfully during testing.
 
 The GitHub repository retains the README and supporting development files for documentation and continued project development.
