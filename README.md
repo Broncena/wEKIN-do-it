@@ -12,7 +12,7 @@
 
 ## DEMO
 
-github: https://github.com/Broncena/wEKIN-do-it
+https://youtu.be/3i1MqA2brQM
 
 ## Project Overview
 
